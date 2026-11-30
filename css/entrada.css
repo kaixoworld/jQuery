@@ -1,0 +1,101 @@
+/*
+  Archivo fuente de Tailwind. NO se enlaza en la web:
+  se compila en css/estilos.css (ver README).
+*/
+@import "tailwindcss";
+
+@source "../index.html";
+@source "../js";
+
+@theme {
+  --color-jq-azul: #0769ad;
+  --color-jq-oscuro: #054a7a;
+  --color-jq-cielo: #7acef4;
+  --color-jq-marino: #0b2742;
+  --color-jq-hielo: #eef7fd;
+  --color-jq-borde: #cfe6f5;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-jq-marino antialiased;
+  }
+
+  a {
+    @apply text-jq-azul underline-offset-2 hover:underline;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-jq-azul;
+  }
+
+  kbd {
+    @apply rounded border border-jq-borde bg-white px-1.5 font-mono text-sm;
+  }
+}
+
+@layer components {
+  /* Botones */
+  .boton {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-jq-azul px-3.5 py-1.5 text-sm font-semibold no-underline hover:no-underline cursor-pointer;
+  }
+
+  .boton-principal {
+    @apply bg-jq-azul text-white hover:bg-jq-oscuro hover:text-white;
+  }
+
+  .boton-secundario {
+    @apply bg-white text-jq-azul hover:bg-jq-hielo;
+  }
+
+  /* Enlaces del menú lateral */
+  .enlace-menu {
+    @apply flex items-center gap-2 rounded px-2 py-1.5 text-sm leading-snug text-jq-marino no-underline hover:bg-jq-hielo hover:no-underline;
+  }
+
+  .enlace-menu[aria-current="page"] {
+    @apply bg-jq-azul text-white;
+  }
+
+  /* Contenido de las explicaciones (viene de js/lecciones.js) */
+  .explicacion {
+    @apply max-w-3xl space-y-3 leading-relaxed;
+  }
+
+  .explicacion ul {
+    @apply list-disc space-y-1 pl-6;
+  }
+
+  .explicacion ol {
+    @apply list-decimal space-y-1 pl-6;
+  }
+
+  .explicacion :not(pre) > code,
+  .tabla code {
+    @apply rounded bg-jq-hielo px-1 py-0.5 font-mono text-[0.9em] text-jq-oscuro;
+  }
+
+  .aviso {
+    @apply border-l-4 border-jq-azul bg-jq-hielo px-4 py-3;
+  }
+
+  .bloque-codigo {
+    @apply overflow-x-auto rounded-md bg-jq-marino p-4 font-mono text-sm leading-6 text-white;
+  }
+
+  .tabla {
+    @apply my-4 w-full border-collapse border border-jq-borde text-sm;
+  }
+
+  .tabla caption {
+    @apply bg-jq-azul px-3 py-2 text-left font-semibold text-white;
+  }
+
+  .tabla th {
+    @apply bg-jq-hielo px-3 py-2 text-left font-semibold;
+  }
+
+  .tabla td {
+    @apply border-t border-jq-borde px-3 py-2 align-top;
+  }
+}
